@@ -64,7 +64,20 @@ Umgebungsvariablen (optional):
 | `PORT` | `3000` | Port im Container |
 | `MIN_PLAYERS` | `6` | Mindestzahl zum Starten (zum Testen z. B. `3`) |
 
+## Erzähler und Autopilot
 
+- **Erzähler:** Zu jeder Szene erscheint am Beamer ein Text aus `voices/texte.json` und wird vorgelesen. Liegt eine passende MP3 in `public/voices/`, wird sie abgespielt, sonst spricht die deutsche Stimme des Browsers. Namen werden nie vorgelesen. Der Knopf „Erzähler: an/aus“ steht unter der Bühne.
+- **Autopilot:** In der Lobby unter „Einstellungen“ einschalten. Dann geht es nach dem Erzähler von selbst weiter, der Diskussionstimer startet automatisch und nach Ablauf beginnt die Abstimmung. „Pause“ hält Erzähler, Timer und Autopilot an. Nacht, Abstimmung und Fährmann warten auf die Handys; hängt eines, hilft der Knopf zum Überspringen.
+
+Eigene Erzählerstimme mit ElevenLabs erzeugen (Node 20.6 oder neuer):
+
+```bash
+cp .env.example .env   # API-Key und Voice-ID eintragen
+npm run voices         # erzeugt fehlende MP3s und kopiert sie nach public/voices/
+npm run voices:copy    # nur kopieren, wenn die MP3s schon in voices/mp3/ liegen
+```
+
+Danach `public/voices/` mit einchecken, damit die Dateien beim Deployment dabei sind.
 
 ## Lokal starten und testen
 

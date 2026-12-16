@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
@@ -6,6 +7,7 @@ const express = require('express');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const { Game } = require('./game');
+const { _hinweis, ...ERZAEHLTEXTE } = require('./voices/texte.json');
 
 const PORT = Number(process.env.PORT || 3000);
 const GAME_TTL_MS = 4 * 60 * 60 * 1000; // Räume verschwinden nach 4 Stunden ohne Aktivität
@@ -26,6 +28,15 @@ app.get('/qr', async (req, res) => {
   } catch {
     res.sendStatus(400);
   }
+});
+
+// Erzähltexte und Liste der vorhandenen MP3s (fehlt eine, spricht der Browser)
+app.get('/erzaehler.json', (_req, res) => {
+  let mp3 = [];
+  try {
+    mp3 = fs.readdirSync(path.join(__dirname, 'public', 'voices')).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4));
+  } catch { /* noch keine MP3s vorhanden */ }
+  res.set('Cache-Control', 'no-cache').json({ texte: ERZAEHLTEXTE, mp3 });
 });
 
 const server = http.createServer(app);

@@ -6,7 +6,9 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test/sim.js"
+    "test": "node test/sim.js",
+    "voices": "node --env-file=.env voices/generate.js",
+    "voices:copy": "node voices/copy.js"
   },
   "engines": {
     "node": ">=18"

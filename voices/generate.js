@@ -1,6 +1,6 @@
 'use strict';
 // Erzeugt aus voices/texte.json fertige MP3-Clips mit ElevenLabs.
-// Aufruf:  ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=... node voices/generate.js
+// Aufruf:  npm run voices  (Schlüssel stehen in .env, siehe .env.example)
 // Bereits vorhandene Clips werden übersprungen (löschen = neu erzeugen).
 const fs = require('fs');
 const path = require('path');
@@ -38,4 +38,5 @@ fs.mkdirSync(out, { recursive: true });
     console.log('erzeugt', key, `(${text.length} Zeichen)`);
   }
   console.log(`Fertig. ${chars} Zeichen verbraucht.`);
+  require('./copy');
 })();

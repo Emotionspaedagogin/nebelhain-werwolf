@@ -3,4 +3,6 @@ test
 .git
 *.md
 vorschau
-voices
+voices/*
+!voices/texte.json
+_to_delete

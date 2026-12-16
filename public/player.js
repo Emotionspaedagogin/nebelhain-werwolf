@@ -83,6 +83,7 @@
     }
     return h('div', { class: 'card ' + (teamClass === 'wolf' ? 'wolf' : 'amber') },
       h('h3', null, 'Deine Rolle'),
+      h('div', { class: 'role-pic' }, window.portrait(r.key, me.id)),
       h('div', { class: 'role-name' }, r.name),
       h('span', { class: 'team-tag ' + teamClass }, `Lager: ${r.team}`),
       h('p', { style: 'margin-top:10px' }, r.desc),
@@ -213,8 +214,7 @@
       const won = s.winner === 'zeit' ? null
         : (s.winner === 'dorf' && me.role && me.role.team === 'Dorf') || (s.winner === 'wolf' && me.role && me.role.team === 'Wölfe') || (s.winner === 'solo' && me.role && me.role.key === 'irrlicht');
       if (won != null) parts.push(h('div', { class: 'card center' }, h('h2', null, won ? 'Dein Lager hat gewonnen!' : 'Diesmal hat dein Lager verloren.')));
-      parts.push(h('div', { class: 'card roles-end' }, h('h3', null, 'Alle Rollen'),
-        h('table', null, s.players.map((p) => h('tr', null, h('td', null, p.name), h('td', null, p.role + (p.bitten ? ' (gebissen)' : '')), h('td', { class: 'muted' }, p.alive ? 'lebt' : 'tot'))))));
+      parts.push(window.rolesGrid(s.players));
       return parts;
     }
 

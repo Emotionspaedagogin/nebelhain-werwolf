@@ -4,6 +4,7 @@ ENV NODE_ENV=production PORT=3000
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY server.js game.js ./
+COPY voices/texte.json ./voices/
 COPY public ./public
 USER node
 EXPOSE 3000
