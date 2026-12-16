@@ -20,11 +20,24 @@ Werwolf-Variante „Die Nacht von Nebelhain“ als Klassen-App. Lehrkraft am Bea
 | `voices/generate.js` | Erzeugt MP3s mit ElevenLabs (Key in `.env`), `npm run voices` |
 | `voices/copy.js` | Kopiert MP3s nach `public/voices/`, `npm run voices:copy` |
 
-## Offene Aufgaben
+## Stand
 
-1. **MP3s erzeugen:** `.env` anlegen, `npm run voices` ausführen, `public/voices/` einchecken. Bis dahin spricht die Browser-Stimme.
+Live: https://werwolf.178-104-194-16.sslip.io (Beamer: `/leitung`, Prüfung: `/health` muss `ok` liefern, `/erzaehler.json` listet Texte und vorhandene MP3s). Jeder Push auf `main` deployt automatisch über Coolify.
 
-Erledigt: Optik aus der Vorschau, Erzähler, Autopilot (nur in `host.js`, über `host:action`), Kopierschritt für MP3s.
+Fertig:
+
+- Optik aus der Vorschau auf Beamer und Handy (Dorf, Porträts, Schriften)
+- Erzähler mit 34 MP3s in `public/voices/` (ElevenLabs, Stimme „Tristan Medersburg“ `sx7WD8TJIOrk5RQOptDH`, `eleven_multilingual_v2`, Tempo 0,9); fehlt eine MP3, spricht der Browser
+- Autopilot mit Pause (nur in `host.js`, über `host:action`)
+
+Erzähltext ändern:
+
+1. Text in `voices/texte.json` anpassen (Schlüssel = Dateiname).
+2. Alten Clip `voices/mp3/<schlüssel>.mp3` löschen.
+3. `npm run voices` erzeugt fehlende Clips und kopiert **alle** nach `public/voices/`. Braucht `.env` mit Key und Voice-ID. `voices/mp3/` liegt nur lokal: Auf einem anderen Rechner zuerst `public/voices/*.mp3` dorthin kopieren, sonst werden alle Clips kostenpflichtig neu erzeugt.
+4. `texte.json` und `public/voices/` committen und auf `main` pushen.
+
+**Nie während des Unterrichts pushen:** Das Deployment startet den Server neu und beendet laufende Spiele.
 
 ## Regeln
 
@@ -32,6 +45,6 @@ Erledigt: Optik aus der Vorschau, Erzähler, Autopilot (nur in `host.js`, über 
 - Geheime Rollen nie über Bild, Text oder Erzähler verraten (z. B. nach dem Hinauswählen).
 - `host.js` liest Ausgeschiedene aus den Ansagezeilen von `game.js` (`readNews`): Wer dort Texte ändert, muss beides anpassen.
 - Schriften liegen lokal in `public/fonts/`, keine Google-Server einbinden (Datenschutz).
-- `npm test` nach jeder Änderung an `game.js`.
-- Nicht während des Unterrichts deployen – ein Neustart beendet laufende Spiele.
+- `npm test` nach jeder Änderung an `game.js`. Bricht der Test unter Windows mit Node 24 ohne Meldung ab (Exit 127 / 0xC0000409), ist das ein Absturz von Node selbst: mit Node 22 testen, das läuft auch auf dem Server.
+- Nicht während des Unterrichts pushen oder deployen – ein Neustart beendet laufende Spiele.
 - Deployment: Dockerfile, Port 3000, Coolify, siehe README.

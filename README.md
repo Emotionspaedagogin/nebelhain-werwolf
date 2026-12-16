@@ -11,8 +11,8 @@ Eine Werwolf-Variante als Web-App. Die Lehrkraft leitet am Beamer, die Klasse sp
 
 | Adresse | Für wen |
 | --- | --- |
-| `https://<deine-domain>/` | Schülerinnen und Schüler (Beitreten) |
-| `https://<deine-domain>/leitung` | Lehrkraft (Beamer-Ansicht) |
+| `https://werwolf.178-104-194-16.sslip.io/` | Schülerinnen und Schüler (Beitreten) |
+| `https://werwolf.178-104-194-16.sslip.io/leitung` | Lehrkraft (Beamer-Ansicht) |
 
 ## Ablauf im Unterricht
 
@@ -51,8 +51,8 @@ Die App ist ein einzelner Docker-Container auf Port **3000** mit WebSockets.
 1. In Coolify: **+ New Resource → Private Repository (with GitHub App)** und dieses Repository wählen, Branch `main`.
 2. **Build Pack: Dockerfile**. Coolify erkennt die `Dockerfile` im Hauptordner.
 3. **Ports Exposes: `3000`**.
-4. **Domains:** `https://werwolf.deine-domain.de` eintragen. Vorher beim Domain-Anbieter einen DNS-A-Record auf die IP des Hetzner-Servers setzen. Das HTTPS-Zertifikat holt Coolify automatisch.
-5. **Deploy**. Danach `https://werwolf.deine-domain.de/health` öffnen – es muss `ok` erscheinen.
+4. **Domains:** `https://werwolf.178-104-194-16.sslip.io` ist eingetragen. Für eine eigene Domain: hier ersetzen. Vorher beim Domain-Anbieter einen DNS-A-Record auf die IP des Hetzner-Servers setzen. Das HTTPS-Zertifikat holt Coolify automatisch.
+5. **Deploy**. Danach `https://werwolf.178-104-194-16.sslip.io/health` öffnen – es muss `ok` erscheinen.
 6. Optional: **Auto Deploy** aktivieren, dann wird jeder Push nach `main` automatisch ausgerollt.
 
 Wichtig: Nur **eine Instanz** laufen lassen (kein Skalieren auf mehrere Container), weil die Spielräume im Arbeitsspeicher liegen. Ein Neustart oder Re-Deploy beendet laufende Spiele, also nicht während des Unterrichts deployen.
