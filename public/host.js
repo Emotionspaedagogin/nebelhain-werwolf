@@ -35,6 +35,12 @@
     });
   }
 
+  function newRoom() {
+    if (!confirm('Ganz neues Spiel mit neuem Code?')) return;
+    store.del(SESSION);
+    location.reload();
+  }
+
   function joinUrl() { return `${location.origin}/?code=${state.code}`; }
 
   // ---------- Timer ----------
@@ -223,12 +229,14 @@
   function sidebar() {
     const s = state;
     const canMute = s.phase === 'day' || s.phase === 'vote';
+    const gone = s.phase === 'lobby' ? s.players.filter((p) => p.connected === false) : [];
     return [
       brand('Spielleitung'),
       h('div', { class: 'card center' },
         h('h3', null, 'Spielcode'),
         h('div', { class: 'join-code' }, s.code),
-        s.phase === 'lobby' ? h('p', { class: 'join-url', style: 'margin-top:10px' }, joinUrl()) : null),
+        s.phase === 'lobby' ? h('p', { class: 'join-url', style: 'margin-top:10px' }, joinUrl()) : null,
+        s.phase === 'lobby' ? h('button', { class: 'ghost block', style: 'margin-top:10px', onclick: newRoom }, 'Neuer Raum') : null),
       h('div', { class: 'card' },
         h('h3', null, `Im Dorf (${s.players.filter((p) => p.alive).length} lebend / ${s.players.length})`),
         canMute && s.card && s.card.id === 'still' ? h('p', { class: 'small muted' }, 'Stiller Morgen: Tippe auf einen Namen, um die Stimme zu entziehen.') : null,
@@ -242,7 +250,8 @@
         p.name,
         p.muted ? ' 🔇' : null,
         p.role ? h('span', { class: 'muted small' }, `· ${p.role}`) : null,
-        s.phase === 'lobby' ? h('button', { class: 'x', title: 'Entfernen', onclick: () => { if (confirm(`${p.name} entfernen?`)) act('kick', { id: p.id }); } }, '×') : null)))),
+        s.phase === 'lobby' ? h('button', { class: 'x', title: 'Entfernen', onclick: () => { if (confirm(`${p.name} entfernen?`)) act('kick', { id: p.id }); } }, '×') : null))),
+        gone.length ? h('button', { class: 'ghost block', style: 'margin-top:10px', onclick: () => gone.forEach((p) => act('kick', { id: p.id })) }, 'Offline-Spieler entfernen') : null),
       inGame() ? secretBox() : null,
       inGame() ? h('div', { class: 'card' },
         h('h3', null, 'Notfall'),
@@ -397,7 +406,7 @@
       case 'ferry': return ghost('Überspringen', 'skipFerry');
       case 'end': return [
         big('Neue Runde mit denselben Leuten', 'newGame'),
-        h('button', { class: 'ghost', onclick: () => { if (confirm('Ganz neues Spiel mit neuem Code?')) { store.del(SESSION); location.reload(); } } }, 'Neuer Raum')];
+        h('button', { class: 'ghost', onclick: newRoom }, 'Neuer Raum')];
       default: return null;
     }
   }
